@@ -1,106 +1,64 @@
 /* ==========================================================
-   STOPERA! — ACCUEIL, MISE EN PAGE POUSSÉE (test)
-   Feuille chargée seulement sur l'accueil (body[data-section="accueil"]).
-   Le reste du site garde styles.css. Aucun texte n'est changé ici.
+   STOPERA! — ACCUEIL, MISE EN PAGE ÉDITORIALE (test)
+   Feuille chargée seulement sur l'accueil. Aucun texte n'est changé ici.
+   Une colonne de lecture, des images à leur taille réelle, des liens
+   soulignés. Pas de numéros décoratifs, pas de pilules, pas de flèches.
    ========================================================== */
 
-:root{
-  --mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,monospace;
-}
+body[data-section="accueil"]{background:var(--paper);color:var(--ink)}
 
-/* ---------- fond : noir de scène, papier en texte ---------- */
-body[data-section="accueil"]{background:var(--ink);color:var(--paper)}
-body[data-section="accueil"] .nav{background:var(--ink);color:var(--paper);
-  border-bottom:1px solid rgba(242,237,228,.16)}
-body[data-section="accueil"] .nav a.n[aria-current="page"]{border-bottom-color:var(--mag)}
-body[data-section="accueil"] .nav .lang-liste{background:var(--ink);color:var(--paper);
-  border:1px solid rgba(242,237,228,.2)}
-
-/* ---------- surtitre : mono, capitales, un trait de couleur ---------- */
-body[data-section="accueil"] .mast .kick{
-  font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.14em;
-  color:var(--cy);margin-bottom:1.4rem}
-
-/* ---------- le nom : écrit très grand, bord à bord ---------- */
-body[data-section="accueil"] .mast{padding:clamp(3rem,9vw,7rem) 0 clamp(3rem,7vw,6rem)}
-body[data-section="accueil"] .mast h1{
-  font-size:clamp(5.2rem,25vw,22rem);line-height:.8;letter-spacing:-.055em;
-  margin-left:-.04em}
-body[data-section="accueil"] .mast .stmt{
-  font-size:clamp(1.55rem,3.6vw,2.9rem);line-height:1;max-width:22ch;
-  letter-spacing:-.04em;margin-top:2rem}
-body[data-section="accueil"] .mast .stmt em{color:var(--mag)}
-body[data-section="accueil"] .mast .sub{
-  font-family:var(--mono);font-weight:400;letter-spacing:.08em;
-  font-size:.78rem;color:#9C948A;margin-top:1.2rem}
-
-/* ---------- action : une pilule pleine, pas un aplat ---------- */
-body[data-section="accueil"] .cta{
-  background:var(--mag);color:var(--ink);border-radius:999px;
-  font-size:1.05rem;padding:.8em 1.5em;margin-top:2.2rem;
-  transition:background .25s,color .25s}
+/* ---------- en-tête : le titre, puis le texte, sans habillage ---------- */
+body[data-section="accueil"] .mast{background:none;color:var(--ink);
+  padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
+body[data-section="accueil"] .mast::before,
+body[data-section="accueil"] .mast::after{display:none}
+body[data-section="accueil"] .mast .wrap{max-width:980px}
+body[data-section="accueil"] .mast .kick{font-family:var(--body);text-transform:none;
+  letter-spacing:0;font-size:1rem;color:var(--dim);margin-bottom:.6rem}
+body[data-section="accueil"] .mast h1{font-size:clamp(4.5rem,15vw,11rem);
+  line-height:.85;letter-spacing:-.04em;color:var(--ink)}
+body[data-section="accueil"] .mast h1 .m{color:var(--mag)}
+body[data-section="accueil"] .mast .stmt{font-size:clamp(1.3rem,2.6vw,2rem);
+  line-height:1.2;letter-spacing:-.02em;max-width:32ch;margin-top:1.6rem;color:var(--ink)}
+body[data-section="accueil"] .mast .stmt em{color:var(--ink)}
+body[data-section="accueil"] .mast .sub{font-family:var(--body);font-weight:400;
+  text-transform:none;letter-spacing:0;font-size:1rem;color:var(--dim);margin-top:.9rem}
+body[data-section="accueil"] .cta{background:none;color:var(--ink);padding:0;
+  margin-top:1.4rem;font-size:1.1rem;text-transform:none;
+  border-bottom:1.5px solid var(--ink);padding-bottom:.1rem}
 body[data-section="accueil"] .cta:hover,
-body[data-section="accueil"] .cta:focus-visible{background:var(--paper);color:var(--ink)}
+body[data-section="accueil"] .cta:focus-visible{background:none;color:var(--mag);
+  border-bottom-color:var(--mag);outline:none}
 
-/* ---------- sections : une bande par thème, grand chiffre plein ---------- */
-body[data-section="accueil"] .sec{
-  border-top:1px solid rgba(242,237,228,.16);
-  padding:clamp(4rem,10vw,9rem) 0}
-body[data-section="accueil"] .sec>.wrap{gap:1.2rem}
-@media(min-width:900px){
-  body[data-section="accueil"] .sec>.wrap{gap:0 4rem}
-  body[data-section="accueil"] .sec--right>.wrap{grid-template-columns:minmax(0,1fr) 16rem}
-  body[data-section="accueil"] .sec--wide .body{max-width:52rem}
-}
+/* ---------- sections : un seul fil de lecture, pas de grille ---------- */
+body[data-section="accueil"] .sec{border-top:0;padding:clamp(2.5rem,6vw,4.5rem) 0}
+body[data-section="accueil"] .sec>.wrap{display:block;max-width:880px}
+body[data-section="accueil"] .sec .body{max-width:68ch}
+body[data-section="accueil"] .sec h2{font-size:clamp(1.9rem,4.4vw,3rem);
+  line-height:1.02;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
+body[data-section="accueil"] .sec p:not([class]){font-size:1.08rem;line-height:1.6;
+  color:var(--ink);max-width:62ch}
+body[data-section="accueil"] .sec p:not([class]) + p:not([class]){margin-top:.8rem}
 
-body[data-section="accueil"] .num{
-  font-size:clamp(7rem,26vw,20rem);line-height:.72;letter-spacing:-.06em;
-  -webkit-text-stroke:1.5px var(--sec);opacity:.9}
+/* ---------- images : à leur taille, sans cadre ni fond ---------- */
+body[data-section="accueil"] .fig{margin:1.6rem 0 .5rem;background:none}
+body[data-section="accueil"] .fig img{aspect-ratio:auto;height:auto;width:100%;
+  max-width:880px;object-fit:contain}
 
-body[data-section="accueil"] .eyebrow{
-  font-family:var(--mono);font-weight:400;font-size:.74rem;letter-spacing:.12em;
-  color:var(--sec);margin-bottom:1.2rem}
-
-body[data-section="accueil"] .sec h2{
-  font-size:clamp(3rem,9.5vw,8rem);line-height:.86;letter-spacing:-.045em;
-  margin-bottom:1.4rem;color:var(--paper)}
-
-body[data-section="accueil"] .sec p:not([class]){
-  font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.42;color:#CFC8BF;
-  max-width:44ch}
-
-/* ---------- image : pleine largeur, couleur au survol ---------- */
-body[data-section="accueil"] .fig{margin:2rem 0 1.4rem;background:var(--ink)}
-body[data-section="accueil"] .fig img{aspect-ratio:auto;height:min(74vh,600px);
-  object-fit:cover;width:100%}
-
-/* ---------- blocs de collision : aplats pleins, texte immense ---------- */
-body[data-section="accueil"] .collide{margin:1.6rem 0 .8rem}
-body[data-section="accueil"] .collide>div{min-height:clamp(8rem,18vw,13rem)}
-body[data-section="accueil"] .collide .t{font-size:clamp(2rem,6vw,4.6rem);letter-spacing:-.05em}
-
-/* ---------- lien d'action : bouton contour qui se remplit ---------- */
-body[data-section="accueil"] .more{
-  border:1.5px solid var(--sec);border-bottom-width:1.5px;
-  padding:.72em 1.3em;margin-top:1.6rem;border-radius:999px;
-  font-family:var(--disp);font-weight:800;font-size:1rem;letter-spacing:-.01em;
-  transition:background .25s,color .25s}
+/* ---------- liens : soulignés, sans pastille ni flèche ---------- */
+body[data-section="accueil"] .more{border:0;border-bottom:1.5px solid var(--ink);
+  border-radius:0;padding:0 0 .1rem;margin-top:1rem;background:none;color:var(--ink);
+  font-family:var(--body);font-weight:600;font-size:1rem;letter-spacing:0}
 body[data-section="accueil"] .more:hover,
-body[data-section="accueil"] .more:focus-visible{
-  background:var(--sec);color:var(--ink);border-bottom-width:1.5px;outline:none}
+body[data-section="accueil"] .more:focus-visible{background:none;color:var(--mag);
+  border-bottom-color:var(--mag);outline:none}
 
-/* ---------- pied : même noir, filet discret ---------- */
-body[data-section="accueil"] .foot{border-top:1px solid rgba(242,237,228,.16);
-  background:var(--ink);color:var(--paper)}
-body[data-section="accueil"] .foot .small,
-body[data-section="accueil"] .foot-credits .small{color:#9C948A}
-body[data-section="accueil"] .foot a{border-bottom-color:rgba(242,237,228,.3)}
-body[data-section="accueil"] .foot a:hover{border-bottom-color:var(--mag)}
-body[data-section="accueil"] .foot-credits{border-top-color:rgba(242,237,228,.14)}
+/* ---------- pied : même papier, filet simple ---------- */
+body[data-section="accueil"] .foot{background:var(--paper);color:var(--ink);
+  border-top:1.5px solid var(--ink)}
 
-/* ---------- petits écrans : tout reste lisible en une colonne ---------- */
+/* ---------- petits écrans : rien à réorganiser, déjà une colonne ---------- */
 @media(max-width:620px){
-  body[data-section="accueil"] .mast h1{font-size:clamp(4.6rem,26vw,7rem)}
-  body[data-section="accueil"] .num{font-size:6.5rem}
-  body[data-section="accueil"] .fig img{height:58vh}
+  body[data-section="accueil"] .mast h1{font-size:clamp(4rem,22vw,6rem)}
+  body[data-section="accueil"] .fig img{height:auto}
 }
