@@ -62,3 +62,37 @@ body[data-section="accueil"] .foot{background:var(--paper);color:var(--ink);
   body[data-section="accueil"] .mast h1{font-size:clamp(4rem,22vw,6rem)}
   body[data-section="accueil"] .fig img{height:auto}
 }
+
+/* ---------- impression : grain, repérage CMJN décalé, photos posées ----------
+   Le papier porte un grain d'encre. Les titres et les images sont légèrement
+   désalignés par des couches cyan et magenta, comme une impression à la main
+   dont le repérage n'est pas parfait. */
+body[data-section="accueil"]::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.55;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+body[data-section="accueil"] .mast h1{
+  text-shadow:2.5px 0 0 rgba(0,169,188,.55),-2px 1.5px 0 rgba(255,0,128,.42)}
+body[data-section="accueil"] .sec h2{
+  text-shadow:1.2px 0 0 rgba(0,169,188,.5),-1px 0.8px 0 rgba(255,0,128,.38)}
+
+body[data-section="accueil"] .fig{position:relative;isolation:isolate}
+body[data-section="accueil"] .fig::before,
+body[data-section="accueil"] .fig::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:multiply}
+body[data-section="accueil"] .fig::before{background:var(--cy);opacity:.2;transform:translate(7px,-4px)}
+body[data-section="accueil"] .fig::after{background:var(--mag);opacity:.14;transform:translate(-6px,5px)}
+body[data-section="accueil"] .fig img{transform:rotate(-.5deg)}
+body[data-section="accueil"] .sec:nth-of-type(even) .fig img{transform:rotate(.45deg)}
+
+/* ---------- titres en néo-grotesque (pile système, sans nouveau fichier) ---------- */
+body[data-section="accueil"] .mast h1,
+body[data-section="accueil"] .sec h2{
+  font-family:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
+  font-weight:500;letter-spacing:-.045em}
+body[data-section="accueil"] .mast h1{font-size:clamp(4.2rem,13vw,10rem);line-height:.9}
+body[data-section="accueil"] .sec h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1}
+body[data-section="accueil"] .mast .stmt,
+body[data-section="accueil"] .sec p:not([class]){
+  font-family:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif}
