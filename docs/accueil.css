@@ -1,98 +1,78 @@
 /* ==========================================================
-   STOPERA! — ACCUEIL, MISE EN PAGE ÉDITORIALE (test)
-   Feuille chargée seulement sur l'accueil. Aucun texte n'est changé ici.
-   Une colonne de lecture, des images à leur taille réelle, des liens
-   soulignés. Pas de numéros décoratifs, pas de pilules, pas de flèches.
+   STOPERA! — ACCUEIL, ÉDITORIAL BRUTALISTE (test)
+   Chargé seulement sur l'accueil. Aucun texte modifié.
+   Filets noirs épais, pas d'arrondis, pas d'ombres, pas de dégradés.
+   Blocs pleins, titres massifs, liens en bloc inversé au survol.
    ========================================================== */
 
-body[data-section="accueil"]{background:var(--paper);color:var(--ink)}
+body[data-section="accueil"]{background:#fff;color:#000;
+  font-family:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
+  font-size:1.05rem;line-height:1.45}
+body[data-section="accueil"] *{border-radius:0 !important;box-shadow:none !important}
 
-/* ---------- en-tête : le titre, puis le texte, sans habillage ---------- */
-body[data-section="accueil"] .mast{background:none;color:var(--ink);
-  padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
+/* nav : noire, plein cadre */
+body[data-section="accueil"] .nav{background:#fff;border-bottom:6px solid #000}
+body[data-section="accueil"] .nav a.n[aria-current="page"]{border-bottom:6px solid #000}
+
+/* en-tête */
+body[data-section="accueil"] .mast{background:#fff;color:#000;
+  padding:0;border-bottom:6px solid #000}
 body[data-section="accueil"] .mast::before,
 body[data-section="accueil"] .mast::after{display:none}
-body[data-section="accueil"] .mast .wrap{max-width:980px}
-body[data-section="accueil"] .mast .kick{font-family:var(--body);text-transform:none;
-  letter-spacing:0;font-size:1rem;color:var(--dim);margin-bottom:.6rem}
-body[data-section="accueil"] .mast h1{font-size:clamp(4.5rem,15vw,11rem);
-  line-height:.85;letter-spacing:-.04em;color:var(--ink)}
-body[data-section="accueil"] .mast h1 .m{color:var(--mag)}
-body[data-section="accueil"] .mast .stmt{font-size:clamp(1.3rem,2.6vw,2rem);
-  line-height:1.2;letter-spacing:-.02em;max-width:32ch;margin-top:1.6rem;color:var(--ink)}
-body[data-section="accueil"] .mast .stmt em{color:var(--ink)}
-body[data-section="accueil"] .mast .sub{font-family:var(--body);font-weight:400;
-  text-transform:none;letter-spacing:0;font-size:1rem;color:var(--dim);margin-top:.9rem}
-body[data-section="accueil"] .cta{background:none;color:var(--ink);padding:0;
-  margin-top:1.4rem;font-size:1.1rem;text-transform:none;
-  border-bottom:1.5px solid var(--ink);padding-bottom:.1rem}
+body[data-section="accueil"] .mast .wrap{max-width:none;padding:0 var(--u)}
+body[data-section="accueil"] .mast .kick{font-family:inherit;text-transform:none;letter-spacing:0;
+  font-size:1rem;color:#000;margin:1.4rem 0 .4rem;font-weight:700}
+body[data-section="accueil"] .mast h1{font-family:inherit;font-weight:900;
+  font-size:clamp(5rem,21vw,19rem);line-height:.78;letter-spacing:-.06em;
+  margin:.1em 0 .1em -.04em;color:#000;text-shadow:none}
+body[data-section="accueil"] .mast h1 .m{color:#ff0080}
+body[data-section="accueil"] .mast .stmt{font-family:inherit;font-weight:700;
+  font-size:clamp(1.5rem,3.2vw,2.6rem);line-height:1.05;letter-spacing:-.03em;
+  max-width:26ch;margin-top:1.2rem;color:#000}
+body[data-section="accueil"] .mast .stmt em{font-family:inherit;font-style:normal;
+  background:#ff0080;color:#fff;padding:0 .12em}
+body[data-section="accueil"] .mast .sub{font-family:inherit;text-transform:uppercase;
+  letter-spacing:.02em;font-size:.9rem;color:#000;margin-top:.9rem;font-weight:700}
+body[data-section="accueil"] .cta{background:#000;color:#fff;padding:.7em 1em;margin:1.6rem 0 2.2rem;
+  font-size:1.2rem;font-weight:900;text-transform:none;border:4px solid #000}
 body[data-section="accueil"] .cta:hover,
-body[data-section="accueil"] .cta:focus-visible{background:none;color:var(--mag);
-  border-bottom-color:var(--mag);outline:none}
+body[data-section="accueil"] .cta:focus-visible{background:#fff;color:#000;outline:none}
 
-/* ---------- sections : un seul fil de lecture, pas de grille ---------- */
-body[data-section="accueil"] .sec{border-top:0;padding:clamp(2.5rem,6vw,4.5rem) 0}
-body[data-section="accueil"] .sec>.wrap{display:block;max-width:880px}
-body[data-section="accueil"] .sec .body{max-width:68ch}
-body[data-section="accueil"] .sec h2{font-size:clamp(1.9rem,4.4vw,3rem);
-  line-height:1.02;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
-body[data-section="accueil"] .sec p:not([class]){font-size:1.08rem;line-height:1.6;
-  color:var(--ink);max-width:62ch}
-body[data-section="accueil"] .sec p:not([class]) + p:not([class]){margin-top:.8rem}
+/* sections : bandes séparées par des filets, grille stricte */
+body[data-section="accueil"] .sec{border-top:6px solid #000;padding:clamp(2rem,4vw,3.5rem) 0}
+body[data-section="accueil"] .sec>.wrap{display:block;max-width:none;padding:0 var(--u)}
+body[data-section="accueil"] .sec .body{max-width:64ch}
+body[data-section="accueil"] .sec h2{font-family:inherit;font-weight:900;
+  font-size:clamp(2.6rem,8vw,7rem);line-height:.86;letter-spacing:-.05em;
+  margin-bottom:1rem;text-shadow:none;color:#000}
+body[data-section="accueil"] .sec p:not([class]){font-family:inherit;font-size:1.1rem;
+  line-height:1.4;color:#000;max-width:60ch}
 
-/* ---------- images : à leur taille, sans cadre ni fond ---------- */
-body[data-section="accueil"] .fig{margin:1.6rem 0 .5rem;background:none}
-body[data-section="accueil"] .fig img{aspect-ratio:auto;height:auto;width:100%;
-  max-width:880px;object-fit:contain}
-
-/* ---------- liens : soulignés, sans pastille ni flèche ---------- */
-body[data-section="accueil"] .more{border:0;border-bottom:1.5px solid var(--ink);
-  border-radius:0;padding:0 0 .1rem;margin-top:1rem;background:none;color:var(--ink);
-  font-family:var(--body);font-weight:600;font-size:1rem;letter-spacing:0}
-body[data-section="accueil"] .more:hover,
-body[data-section="accueil"] .more:focus-visible{background:none;color:var(--mag);
-  border-bottom-color:var(--mag);outline:none}
-
-/* ---------- pied : même papier, filet simple ---------- */
-body[data-section="accueil"] .foot{background:var(--paper);color:var(--ink);
-  border-top:1.5px solid var(--ink)}
-
-/* ---------- petits écrans : rien à réorganiser, déjà une colonne ---------- */
-@media(max-width:620px){
-  body[data-section="accueil"] .mast h1{font-size:clamp(4rem,22vw,6rem)}
-  body[data-section="accueil"] .fig img{height:auto}
-}
-
-/* ---------- impression : grain, repérage CMJN décalé, photos posées ----------
-   Le papier porte un grain d'encre. Les titres et les images sont légèrement
-   désalignés par des couches cyan et magenta, comme une impression à la main
-   dont le repérage n'est pas parfait. */
-body[data-section="accueil"]::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.55;
-  mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-
-body[data-section="accueil"] .mast h1{
-  text-shadow:2.5px 0 0 rgba(0,169,188,.55),-2px 1.5px 0 rgba(255,0,128,.42)}
-body[data-section="accueil"] .sec h2{
-  text-shadow:1.2px 0 0 rgba(0,169,188,.5),-1px 0.8px 0 rgba(255,0,128,.38)}
-
-body[data-section="accueil"] .fig{position:relative;isolation:isolate}
+/* images : pleine largeur, cadre noir, pas de décalage */
+body[data-section="accueil"] .fig{margin:1.4rem 0 1rem;background:#000;position:relative}
 body[data-section="accueil"] .fig::before,
-body[data-section="accueil"] .fig::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:multiply}
-body[data-section="accueil"] .fig::before{background:var(--cy);opacity:.2;transform:translate(7px,-4px)}
-body[data-section="accueil"] .fig::after{background:var(--mag);opacity:.14;transform:translate(-6px,5px)}
-body[data-section="accueil"] .fig img{transform:rotate(-.5deg)}
-body[data-section="accueil"] .sec:nth-of-type(even) .fig img{transform:rotate(.45deg)}
+body[data-section="accueil"] .fig::after{display:none}
+body[data-section="accueil"] .fig img{height:auto;width:100%;max-width:none;
+  aspect-ratio:auto;object-fit:cover;transform:none;border:6px solid #000}
 
-/* ---------- titres en néo-grotesque (pile système, sans nouveau fichier) ---------- */
-body[data-section="accueil"] .mast h1,
-body[data-section="accueil"] .sec h2{
-  font-family:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
-  font-weight:500;letter-spacing:-.045em}
-body[data-section="accueil"] .mast h1{font-size:clamp(4.2rem,13vw,10rem);line-height:.9}
-body[data-section="accueil"] .sec h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1}
-body[data-section="accueil"] .mast .stmt,
-body[data-section="accueil"] .sec p:not([class]){
-  font-family:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif}
+/* liens : bloc noir ou contour, inversés au survol */
+body[data-section="accueil"] .more{display:inline-block;background:#000;color:#fff;
+  border:4px solid #000;padding:.55em .9em;margin-top:1rem;font-weight:900;
+  font-size:1.05rem;letter-spacing:0}
+body[data-section="accueil"] .more:hover,
+body[data-section="accueil"] .more:focus-visible{background:#fff;color:#000;outline:none}
+
+/* pied : noir plein */
+body[data-section="accueil"] .foot{background:#000;color:#fff;border-top:6px solid #000;
+  padding:2.5rem 0}
+body[data-section="accueil"] .foot a{border-bottom:2px solid #fff;color:#fff}
+body[data-section="accueil"] .foot h2{color:#fff}
+body[data-section="accueil"] .foot .small,
+body[data-section="accueil"] .foot-credits .small{color:#fff}
+body[data-section="accueil"] .foot-credits{border-top:4px solid #fff}
+
+/* petits écrans */
+@media(max-width:620px){
+  body[data-section="accueil"] .mast h1{font-size:clamp(4.2rem,24vw,7rem)}
+  body[data-section="accueil"] .sec h2{font-size:clamp(2.2rem,11vw,3.4rem)}
+}
